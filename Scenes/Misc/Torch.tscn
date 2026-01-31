@@ -1,0 +1,177 @@
+[gd_scene load_steps=17 format=3 uid="uid://v7f2tfynm6mw"]
+
+[ext_resource type="Texture2D" uid="uid://bmn4sa4raf6dd" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_4.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c1cn8hlbpd6x6" path="res://Assets/Sprites/Misc/light/TorchLight.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b3be24d8ibewk" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_1.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://budtug5u7b6i7" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_0.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://bayktpdd6fryb" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_6.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bj0mx3vq1aobt" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_3.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://0wq3x0iu3sus" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_7.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://b3c434eh8ndbf" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_5.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://qjg6w1qw8821" path="res://Assets/Sprites/Misc/Torch/Torch_Torch_2.png" id="9"]
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="3"]
+resource_name = "breath"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.95, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bl63p"]
+_data = {
+"RESET": SubResource("2"),
+"breath": SubResource("3")
+}
+
+[sub_resource type="Animation" id="Animation_eoswr"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_cs5g4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lw8rt"]
+_data = {
+"RESET": SubResource("Animation_cs5g4"),
+"idle": SubResource("Animation_eoswr")
+}
+
+[node name="Torch" type="AnimatedSprite2D"]
+modulate = Color(1.5, 1.5, 1.5, 1)
+z_index = 4
+texture_filter = 1
+sprite_frames = SubResource("1")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.968627, 0.627451, 0.298039, 1)
+energy = 0.8
+shadow_filter = 2
+shadow_filter_smooth = 50.0
+texture = ExtResource("2")
+
+[node name="Light2D2" type="PointLight2D" parent="."]
+visible = false
+color = Color(0.894118, 0.501961, 0.121569, 1)
+energy = 0.75
+shadow_filter = 2
+shadow_filter_smooth = 50.0
+texture = ExtResource("2")
+texture_scale = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bl63p")
+}
+autoplay = "breath"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_lw8rt")
+}
+autoplay = "idle"

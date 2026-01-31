@@ -1,0 +1,11 @@
+[gd_resource type="Environment" format=3 uid="uid://bbqmlntjntsnb"]
+
+[resource]
+background_mode = 3
+ambient_light_color = Color(0.0745098, 0.0705882, 0.47451, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.14
+glow_bloom = 0.16
+glow_blend_mode = 0

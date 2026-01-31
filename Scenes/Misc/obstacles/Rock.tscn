@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://c76p6e8f2lxbc"]
+
+[ext_resource type="Script" path="res://Scenes/Misc/obstacles/ObstacleEntity.gd" id="1_b3bdb"]
+[ext_resource type="Texture2D" uid="uid://b47rmyvdwulya" path="res://Assets/Sprites/Misc/Decoration/rock.png" id="2_opl7q"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_872fv"]
+radius = 8.48275
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(24, 24)
+
+[sub_resource type="OccluderPolygon2D" id="4"]
+polygon = PackedVector2Array(-12, -8, -6, -12, 2, -12, 6, -4, 6, 2, 12, 6, 12, 12, -12, 10)
+
+[node name="Rock" type="StaticBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_b3bdb")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 7
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+self_modulate = Color(0.454902, 1, 0, 1)
+rotation = -0.760964
+shape = SubResource("CapsuleShape2D_872fv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("3")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+texture_filter = 1
+occluder = SubResource("4")
+sdf_collision = false
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+texture = ExtResource("2_opl7q")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+modulate = Color(0, 0, 0, 0.545098)
+texture_filter = 1
+position = Vector2(0, 4)
+texture = ExtResource("2_opl7q")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]

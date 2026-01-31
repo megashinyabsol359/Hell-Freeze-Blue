@@ -1,0 +1,118 @@
+[gd_scene load_steps=16 format=3 uid="uid://ewddp8i321ka"]
+
+[ext_resource type="Script" path="res://Scenes/Menus/LevelFinished.gd" id="1_5arpo"]
+[ext_resource type="Shader" path="res://Scenes/Shaders/blur.gdshader" id="2_djdi8"]
+[ext_resource type="Texture2D" uid="uid://ccs4wm1mbg1we" path="res://Assets/Sprites/Menu/character_select/bkg_black.png" id="3_dbwdc"]
+[ext_resource type="Texture2D" uid="uid://cmkohytbc4bx2" path="res://Assets/Sprites/Menu/stain.png" id="4_vlrl4"]
+[ext_resource type="FontFile" uid="uid://c3yhcet22qt6j" path="res://Assets/Fonts/Pencil.ttf" id="5_xejuw"]
+[ext_resource type="PackedScene" uid="uid://cpqwoqpin2yvk" path="res://Scenes/Menus/Button.tscn" id="6_bqp2g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2uccv"]
+shader = ExtResource("2_djdi8")
+shader_parameter/blur = 0.5
+shader_parameter/brightness = 0.5
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kwmto"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vsrlh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_871pw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_481xv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ismke"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f0fpw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qc2a7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uyepb"]
+
+[node name="LevelFinishedScreen" type="CanvasLayer"]
+layer = 100
+
+[node name="LevelFinished" type="Control" parent="."]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 320.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5arpo")
+
+[node name="BlackOverlay" type="ColorRect" parent="LevelFinished"]
+modulate = Color(1, 1, 1, 0.533333)
+material = SubResource("ShaderMaterial_2uccv")
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.352941)
+
+[node name="TextureRect" type="TextureRect" parent="LevelFinished"]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 152.0
+offset_right = 336.0
+offset_bottom = 192.0
+texture = ExtResource("3_dbwdc")
+
+[node name="Stain" type="Sprite2D" parent="LevelFinished"]
+texture_filter = 1
+position = Vector2(168, 109)
+scale = Vector2(0.15, 0.183)
+texture = ExtResource("4_vlrl4")
+
+[node name="Title" type="Label" parent="LevelFinished"]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 16.0
+offset_right = 281.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = ExtResource("5_xejuw")
+theme_override_font_sizes/font_size = 36
+text = "LEVEL FINISHED"
+
+[node name="Go" parent="LevelFinished" instance=ExtResource("6_bqp2g")]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 143.0
+offset_right = 212.0
+offset_bottom = 184.0
+rotation = -0.0610865
+theme_override_colors/font_hover_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_colors/font_focus_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kwmto")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_vsrlh")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_871pw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_481xv")
+text = "GO !"
+
+[node name="Menu" parent="LevelFinished" instance=ExtResource("6_bqp2g")]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 99.0
+offset_right = 208.0
+offset_bottom = 146.0
+rotation = -0.0610865
+theme_override_colors/font_hover_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_colors/font_focus_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ismke")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_f0fpw")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_qc2a7")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_uyepb")
+text = "MENU"
+
+[connection signal="pressed" from="LevelFinished/Go" to="LevelFinished" method="_on_Retry_pressed"]
+[connection signal="pressed" from="LevelFinished/Go" to="LevelFinished" method="_on_go_pressed"]
+[connection signal="pressed" from="LevelFinished/Menu" to="LevelFinished" method="_on_Quit_pressed"]
+[connection signal="pressed" from="LevelFinished/Menu" to="LevelFinished" method="_on_menu_pressed"]

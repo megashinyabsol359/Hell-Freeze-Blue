@@ -1,0 +1,55 @@
+[gd_scene load_steps=7 format=3 uid="uid://017rh01hqsc8"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Entity/overlap/Hitbox.tscn" id="1_mue3a"]
+[ext_resource type="Script" path="res://Scenes/Player/Bullets/MachineGunBullet.gd" id="2_x653h"]
+[ext_resource type="PackedScene" uid="uid://v5co7tjlgfrl" path="res://Scenes/Bullets/HitEffect2.tscn" id="3_vjb8j"]
+[ext_resource type="Texture2D" uid="uid://c8vnqxklf70ob" path="res://Assets/Sprites/Weapons/machine_gun_light.png" id="4_aurm4"]
+[ext_resource type="Texture2D" uid="uid://rguh6tfpb6o4" path="res://Assets/Sprites/Weapons/machine_gun_bullet.png" id="5_ludvk"]
+
+[sub_resource type="CapsuleShape2D" id="1"]
+radius = 3.0
+height = 10.0
+
+[node name="PlayerBullet" groups=["bullet"] instance=ExtResource("1_mue3a")]
+modulate = Color(1.6, 1.6, 1.6, 1)
+z_index = 1
+collision_layer = 8
+collision_mask = 5
+monitoring = true
+script = ExtResource("2_x653h")
+bullet_speed = 3
+hit_effect = ExtResource("3_vjb8j")
+damage = 10
+
+[node name="PointLight2D" type="PointLight2D" parent="." index="0"]
+position = Vector2(-5.96046e-08, 2.38419e-07)
+scale = Vector2(6.66667, 8)
+color = Color(1.5, 1.5, 0, 1)
+energy = 10.0
+shadow_enabled = true
+texture = ExtResource("4_aurm4")
+texture_scale = 0.05
+height = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="1"]
+modulate = Color(0, 1, 1.7, 1)
+texture_filter = 1
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_ludvk")
+
+[node name="CollisionShape2D" parent="." index="2"]
+visible = false
+rotation = 1.5708
+shape = SubResource("1")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." index="3"]
+visible = false
+position = Vector2(2.38419e-07, 0)
+scale = Vector2(0.6, 0.4)
+
+[node name="hit_pos" type="Node2D" parent="." index="4"]
+visible = false
+position = Vector2(5, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_PlayerBullet_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

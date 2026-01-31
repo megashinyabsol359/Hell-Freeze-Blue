@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://0velii1kmn3j"]
+
+[ext_resource type="Texture2D" uid="uid://nvo1n57o7h3k" path="res://Assets/Sprites/Player/ghost_fish.png" id="2_7xfqr"]
+[ext_resource type="Script" path="res://Scenes/Player/Ghost.gd" id="2_8ja86"]
+[ext_resource type="Texture2D" uid="uid://5tl3heugv0q3" path="res://Assets/Sprites/Player/ghost_eyes.png" id="3_6dljk"]
+[ext_resource type="Texture2D" uid="uid://dv0u6bqhwm1w7" path="res://Assets/Sprites/Player/ghost_crystal.png" id="4_xxe03"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_265j7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xxe03")
+}],
+"loop": true,
+"name": &"crystal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6dljk")
+}],
+"loop": true,
+"name": &"eyes",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7xfqr")
+}],
+"loop": true,
+"name": &"fish",
+"speed": 5.0
+}]
+
+[node name="Ghost" type="AnimatedSprite2D"]
+modulate = Color(1, 1, 1, 0.4)
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_265j7")
+animation = &"crystal"
+script = ExtResource("2_8ja86")
+
+[node name="Fish" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.4)
+texture_filter = 1
+texture = ExtResource("2_7xfqr")
+
+[node name="Eyes" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.4)
+texture_filter = 1
+texture = ExtResource("3_6dljk")
+
+[node name="Crystal" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.4)
+texture_filter = 1
+texture = ExtResource("4_xxe03")

@@ -1,0 +1,163 @@
+[gd_scene load_steps=12 format=3 uid="uid://dx7y1dj2djl7u"]
+
+[ext_resource type="Texture2D" uid="uid://dxpk7qjkoutrx" path="res://Assets/Sprites/Weapons/machinegun.png" id="1_fbanc"]
+[ext_resource type="Script" path="res://Scenes/Player/Weapons/machine_gun.gd" id="2_3jw2j"]
+[ext_resource type="Texture2D" uid="uid://bt5vhs5w7npfr" path="res://Assets/Sprites/Player/Gun/Muzzle Flash/muzzle flash_muzzle flash_2 - yellow.png" id="3_lolib"]
+[ext_resource type="Texture2D" uid="uid://dwo3exqat8hp1" path="res://Assets/Sprites/Player/Gun/Muzzle Flash/muzzle flash_muzzle flash_1 -yellow.png" id="4_7a7h4"]
+[ext_resource type="Texture2D" uid="uid://djs7ic7hh4151" path="res://Assets/Sprites/Player/Gun/Muzzle Flash/muzzle flash_muzzle flash_0 - yellow.png" id="5_a1ya6"]
+[ext_resource type="AudioStream" uid="uid://dsnqjn08mfras" path="res://Assets/Sounds/Futuristic SMG Single Shot.wav" id="6_w5g6k"]
+
+[sub_resource type="SpriteFrames" id="13"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_lolib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7a7h4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_a1ya6")
+}],
+"loop": true,
+"name": &"flash",
+"speed": 15.0
+}]
+
+[sub_resource type="Animation" id="Animation_24geg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"flash"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flash:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Flash:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_0red2"]
+resource_name = "init"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qx15j"]
+resource_name = "muzzle_flash"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Flash:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"flash"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Flash:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Flash:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fx2gw"]
+_data = {
+"RESET": SubResource("Animation_24geg"),
+"init": SubResource("Animation_0red2"),
+"muzzle_flash": SubResource("Animation_qx15j")
+}
+
+[node name="MachineGun" type="Sprite2D"]
+z_index = 5
+texture_filter = 1
+position = Vector2(2, 4)
+texture = ExtResource("1_fbanc")
+offset = Vector2(5, 0)
+script = ExtResource("2_3jw2j")
+
+[node name="Muzzle" type="Node2D" parent="."]
+position = Vector2(20, -2)
+
+[node name="Sight" type="Node2D" parent="."]
+position = Vector2(18, -2)
+
+[node name="Flash" type="AnimatedSprite2D" parent="."]
+position = Vector2(2, -2)
+sprite_frames = SubResource("13")
+animation = &"flash"
+offset = Vector2(16, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_fx2gw")
+}
+autoplay = "init"
+
+[node name="FireRate" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="SFXShoot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_w5g6k")
+
+[connection signal="timeout" from="FireRate" to="." method="_on_fire_rate_timeout"]

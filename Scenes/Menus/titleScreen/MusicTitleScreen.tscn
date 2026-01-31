@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgdv1h7o52lvf"]
+
+[ext_resource type="AudioStream" uid="uid://bkmlr6rfp7s1i" path="res://Assets/Music/desert-ambience.ogg" id="1"]
+
+[node name="MusicTitleScreen" type="AudioStreamPlayer"]
+stream = ExtResource("1")
+volume_db = 10.0

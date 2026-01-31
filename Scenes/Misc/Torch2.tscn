@@ -1,0 +1,202 @@
+[gd_scene load_steps=18 format=3 uid="uid://c172t3p1pu07u"]
+
+[ext_resource type="Texture2D" uid="uid://cq88enlrhyjic" path="res://Assets/Sprites/Misc/Torch/torch2.png" id="1_qn2w6"]
+[ext_resource type="Texture2D" uid="uid://c1cn8hlbpd6x6" path="res://Assets/Sprites/Misc/light/TorchLight.png" id="9_b3o6f"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h280h"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(0, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8p8o"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(8, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iujrx"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(16, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guy8a"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(24, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0wlib"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(32, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ind7g"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(40, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwkve"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(48, 0, 8, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abueb"]
+atlas = ExtResource("1_qn2w6")
+region = Rect2(56, 0, 8, 27)
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h280h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8p8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iujrx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guy8a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0wlib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ind7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pwkve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abueb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Animation" id="2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="3"]
+resource_name = "breath"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PointLight2D:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 0.95, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bl63p"]
+_data = {
+"RESET": SubResource("2"),
+"breath": SubResource("3")
+}
+
+[sub_resource type="Animation" id="Animation_m46fk"]
+resource_name = "idle"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_w40xh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yndky"]
+_data = {
+"RESET": SubResource("Animation_w40xh"),
+"idle": SubResource("Animation_m46fk")
+}
+
+[node name="Torch" type="AnimatedSprite2D"]
+modulate = Color(1.5, 1.5, 1.5, 1)
+z_index = 4
+texture_filter = 1
+sprite_frames = SubResource("1")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.356863, 0.831373, 0.458824, 1)
+energy = 0.8
+shadow_filter = 2
+shadow_filter_smooth = 50.0
+texture = ExtResource("9_b3o6f")
+
+[node name="Light2D2" type="PointLight2D" parent="."]
+visible = false
+color = Color(0.372549, 0.709804, 0.309804, 1)
+energy = 0.75
+shadow_filter = 2
+shadow_filter_smooth = 50.0
+texture = ExtResource("9_b3o6f")
+texture_scale = 0.8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bl63p")
+}
+autoplay = "breath"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_yndky")
+}
+autoplay = "idle"

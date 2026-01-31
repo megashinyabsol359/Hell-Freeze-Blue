@@ -1,0 +1,202 @@
+[gd_scene load_steps=12 format=3 uid="uid://beyppwvvi38xw"]
+
+[ext_resource type="Script" path="res://Scenes/Menus/Controls.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cpqwoqpin2yvk" path="res://Scenes/Menus/Button.tscn" id="2"]
+[ext_resource type="Texture2D" uid="uid://ccs4wm1mbg1we" path="res://Assets/Sprites/Menu/character_select/bkg_black.png" id="2_jbd33"]
+[ext_resource type="Texture2D" uid="uid://bbd4705fdgx8w" path="res://Assets/Sprites/Menu/Controls - Copy.png" id="2_xe68v"]
+[ext_resource type="FontFile" uid="uid://c3yhcet22qt6j" path="res://Assets/Fonts/Pencil.ttf" id="3_oqawp"]
+[ext_resource type="Texture2D" uid="uid://cmkohytbc4bx2" path="res://Assets/Sprites/Menu/stain.png" id="3_qm26b"]
+[ext_resource type="FontFile" uid="uid://btww58wxvsvhn" path="res://Assets/Fonts/Pixelony.ttf" id="4_dsxgr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5rlg0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kucc0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wcfui"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6fl0c"]
+
+[node name="ControlsrScreen" type="CanvasLayer"]
+layer = 100
+
+[node name="Controls" type="Control" parent="."]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 320.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="TextureRect" type="TextureRect" parent="Controls"]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 328.0
+offset_bottom = 184.0
+texture = ExtResource("2_jbd33")
+
+[node name="Background" type="Sprite2D" parent="Controls"]
+texture_filter = 1
+position = Vector2(153, 82)
+scale = Vector2(0.796935, 0.792793)
+texture = ExtResource("2_xe68v")
+
+[node name="Stain" type="Sprite2D" parent="Controls"]
+visible = false
+texture_filter = 1
+position = Vector2(160, 144)
+scale = Vector2(0.15, 0.155)
+texture = ExtResource("3_qm26b")
+
+[node name="Objective" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 308.0
+offset_bottom = 31.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_oqawp")
+theme_override_font_sizes/font_size = 18
+text = "KILL ALL ENEMIES TO OPEN THE PORTAL"
+
+[node name="Move" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 51.0
+offset_right = 99.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Movement"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pause" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 88.0
+offset_right = 95.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shoot" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 59.0
+offset_right = 193.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Shoot"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shoot2" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 100.0
+offset_right = 96.0
+offset_bottom = 109.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Shoot"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dash" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 57.0
+offset_right = 249.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Dash"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Dash2" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 112.0
+offset_right = 93.0
+offset_bottom = 121.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "Dash"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Weapon" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 40.0
+offset_right = 246.0
+offset_bottom = 49.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "change weapon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Weapon2" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 63.0
+offset_right = 102.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "next weapon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Weapon3" type="Label" parent="Controls"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 75.0
+offset_right = 102.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_dsxgr")
+theme_override_font_sizes/font_size = 7
+text = "prev weapon"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Go" parent="Controls" instance=ExtResource("2")]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 128.0
+offset_right = 190.0
+offset_bottom = 175.0
+rotation = -0.0610865
+theme_override_colors/font_hover_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_colors/font_focus_color = Color(0.290196, 0.847059, 0.0941176, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5rlg0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kucc0")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_wcfui")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6fl0c")
+text = "GO !"
+
+[connection signal="pressed" from="Controls/Go" to="Controls" method="_on_Go_pressed"]
